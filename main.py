@@ -240,6 +240,7 @@ class FallTemplateBot2026(ForecastBot):
         parsing_instructions = clean_indents(
             f"""
             The text given to you is trying to give a probability forecast for a binary question.
+            Use only the final line in the form "Probability: ZZ%" if present. ZZ is a percentage from 0 to 100, so prediction_in_decimal must be ZZ/100 (for example, 0.1% -> 0.001 and 10% -> 0.1). Ignore earlier percentages in the rationale.
             {self._create_resolved_question_parsing_message()}
             """
         )
@@ -732,7 +733,7 @@ if __name__ == "__main__":
                 allowed_tries=2,
             ),
             "summarizer": fast_free_model,
-            "parser": fast_free_model,
+            "parser": free_model,
         },
     )
 
